@@ -14,20 +14,19 @@ struct Node
 };
 
 struct Node *head = NULL;
-
+struct Node *tail = NULL;
 int main()
 {
-    addFirst(40);
     addFirst(30);
     addFirst(20);
     addFirst(10);
+    addLast(40);
     addLast(50);
-    addLast(60);
     addLast(70);
-    addLast(80);
     printList();
     deleteFirst();
-    printList();
+    deleteFirst();
+    deleteLast();
     deleteLast();
     printList();
 
@@ -41,18 +40,13 @@ void addFirst(int data)
     newNode->data = data;
     if (head == NULL)
     {
-        head = newNode;
+        head = tail = newNode;
         head->next = head;
         return;
     }
-    struct Node *currNode = head;
-    while (currNode->next != head)
-    {
-        currNode = currNode->next;
-    }
     newNode->next = head;
-    currNode->next = newNode;
     head = newNode;
+    tail-> next = head;
 }
 
 /* Add Last */
@@ -62,17 +56,13 @@ void addLast(int data)
     newNode->data = data;
     if (head == NULL)
     {
-        head = newNode;
+        head = tail = newNode;
         head->next = head;
         return;
     }
-    struct Node *currNode = head;
-    do
-    {
-        currNode = currNode->next;
-    } while (currNode->next != head);
-    newNode->next = head;
-    currNode->next = newNode;
+  tail->next = newNode;
+  tail = newNode;
+  tail->next = head;
 }
 
 /* Delete first node */
@@ -83,20 +73,16 @@ void deleteFirst()
         printf("List is empty ...!\n");
         return;
     }
-    if (head->next == head)
+    if (head ==  tail)
     {
         free(head);
-        head = NULL;
+        free(tail);
+        head = tail = NULL;
         return;
     }
     struct Node *temp = head;
-    struct Node *currNode = head;
-    do
-    {
-        currNode = currNode->next;
-    } while (currNode->next != head);
     head = head->next;
-    currNode->next = head;
+    tail->next = head;
     free(temp);
 }
 
@@ -108,17 +94,19 @@ void deleteLast()
         printf("List is empty ..!\n");
         return;
     }
-    if(head -> next == head){
+    if(head == tail){
         free(head);
-        head = NULL;
+        free(tail);
+        head = tail = NULL;
         return;
     }
     struct Node * currNode = head;
-    do{
-        currNode = currNode -> next;
-    }while(currNode -> next -> next != head);
-    struct Node * temp = currNode -> next;
-    currNode -> next = head;
+    struct Node * temp = tail;
+    while(currNode->next != tail){
+        currNode = currNode-> next;
+    }
+    tail = currNode;
+    tail->next = head;
     free(temp);
 }
 
